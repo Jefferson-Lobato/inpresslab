@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow"><title>Administração — INPRESS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="admin-header"><a class="brand" href="index.html">IN<span>PRESS</span> <small>/ ADMIN</small></a><a href="index.html" class="back-link">VOLTAR À LOJA ↗</a></header>
+  <main class="admin-shell">
+    <section id="loginPanel" class="panel login-panel">
+      <p class="eyebrow">ÁREA RESTRITA</p><h1>Acesse sua<br><em>loja.</em></h1>
+      <p class="muted">Entre com o e-mail e a senha cadastrados no Supabase Auth e autorizados como administrador.</p>
+      <form id="loginForm" class="form-stack"><label>E-MAIL<input id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com"></label><label>SENHA<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="primary" type="submit">ENTRAR NO PAINEL ↗</button></form>
+      <p id="loginMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading"><div><p class="eyebrow">GERENCIAMENTO DA LOJA</p><h1>Seus <em>produtos.</em></h1><p class="muted">Cadastre, atualize fotos e controle o que aparece na vitrine.</p></div><button id="logoutButton" class="secondary">SAIR</button></div>
+      <div class="dashboard-grid">
+        <section class="panel editor-panel">
+          <div class="panel-heading"><div><p class="eyebrow">CATÁLOGO</p><h2 id="formTitle">Novo produto</h2></div><button id="resetButton" type="button" class="text-button">LIMPAR</button></div>
+          <form id="productForm" class="form-stack">
+            <input type="hidden" id="productId">
+            <label>NOME DO PRODUTO<input id="productName" maxlength="100" required placeholder="Ex.: Fé e Propósito"></label>
+            <div class="two-cols"><label>CATEGORIA<input id="productCategory" list="categorySuggestions" required placeholder="Ex.: Religiosas"><datalist id="categorySuggestions"><option>Religiosas</option><option>Streetwear</option><option>Geek</option><option>Carros</option><option>Minimalistas</option><option>Personalize</option></datalist></label><label>PREÇO<input id="productPrice" maxlength="50" required placeholder="Ex.: R$ 119,00"></label></div>
+            <label>DESCRIÇÃO<textarea id="productDescription" rows="3" placeholder="Descreva a camiseta e seus detalhes."></textarea></label>
+            <label>SELO / ETIQUETA<input id="productBadge" maxlength="30" placeholder="Ex.: LANÇAMENTO"></label>
+            <fieldset><legend>CORES DISPONÍVEIS</legend><div class="checks" id="colorChoices"></div></fieldset>
+            <label>TAMANHOS (separados por vírgula)<input id="productSizes" value="P, M, G, GG, G1, G2" placeholder="P, M, G, GG"></label>
+            <label class="upload-label">FOTOGRAFIA DO PRODUTO<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG ou WebP. A imagem será enviada ao armazenamento do Supabase.</small></label>
+            <div id="currentImageWrap" class="current-image" hidden><img id="currentImage" alt="Foto atual do produto"><span>Foto atualmente cadastrada</span></div>
+            <label class="switch-row"><input id="productActive" type="checkbox" checked><span>Produto ativo — aparece na loja</span></label>
+            <button id="saveButton" class="primary" type="submit">SALVAR PRODUTO ↗</button>
+            <p id="formMessage" class="message" role="status"></p>
+          </form>
+        </section>
+        <section class="products-panel"><div class="list-heading"><div><p class="eyebrow">INVENTÁRIO</p><h2>Produtos cadastrados</h2></div><span id="productCount" class="count">0</span></div><div id="productList" class="product-list"><p class="muted">Carregando produtos...</p></div></section>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js"></script>
+</body></html>

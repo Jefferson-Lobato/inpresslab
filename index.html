@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Camisetas com estampas autorais e personalizadas do seu jeito.">
+  <title>INPRESS — Vista sua ideia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">FEITO SOB DEMANDA · SUA IDEIA, SUA CAMISETA</div>
+  <header class="header">
+    <a class="logo" href="#" aria-label="INPRESS página inicial">IN<span>PRESS</span><i>®</i></a>
+    <nav class="desktop-nav">
+      <a href="#colecao">LOJA</a><a href="#personalize">PERSONALIZE</a><a href="#sobre">COMO FUNCIONA</a>
+    </nav>
+    <a class="header-cta" href="#personalize">CRIAR MINHA CAMISETA <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> ROUPA COM IDENTIDADE</p>
+        <h1>SUA IDEIA.<br><em>SUA ESTAMPA.</em><br>SEU MUNDO.</h1>
+        <p class="hero-text">Camisetas com atitude, artes autorais e personalização feita do seu jeito. Escolha uma criação ou traga a sua.</p>
+        <div class="hero-actions"><a class="btn btn-dark" href="#colecao">EXPLORAR ESTAMPAS <span>↘</span></a><a class="text-link" href="#personalize">Quero personalizar <span>↗</span></a></div>
+        <div class="hero-note"><span>✳</span> PRODUÇÃO SOB DEMANDA · ESTAMPAS EM DTF</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-tag">DROP 001<br><b>IDEIAS EM<br>MOVIMENTO</b></div>
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1100&q=85" alt="Camiseta em fotografia editorial">
+        <div class="vertical-label">WEAR YOUR IDEAS — EST. 2026</div>
+        <div class="hero-sticker">MAKE<br>IT<br>YOURS<span>✳</span></div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Diferenciais"><div>ARTE VESTÍVEL <span>✳</span> PRODUÇÃO SOB DEMANDA <span>✳</span> SUA ARTE IMPRESSA <span>✳</span> FEITO PRA VOCÊ <span>✳</span> ARTE VESTÍVEL <span>✳</span></div></section>
+
+    <section class="collection section-wrap" id="colecao">
+      <div class="section-heading"><div><p class="eyebrow">01 / CATÁLOGO</p><h2>ESCOLHA SUA<br><em>PRÓXIMA FAVORITA.</em></h2></div><p class="section-description">Estampas selecionadas para expressar o que você curte. Escolha a arte, defina a peça e a gente produz.</p></div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="Todas">Todas</button>
+        <button class="filter" data-category="Streetwear">Streetwear</button>
+        <button class="filter" data-category="Geek">Geek</button>
+        <button class="filter" data-category="Carros">Carros</button>
+        <button class="filter" data-category="Religiosas">Religiosas</button>
+        <button class="filter" data-category="Minimalistas">Minimalistas</button><button class="filter" data-category="Personalize">Personalizadas</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="custom section-wrap" id="personalize">
+      <div class="custom-visual">
+        <div class="custom-big-type">IDEIA<br>VIRA<br><span>ESTAMPA.</span></div>
+        <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=1000&q=85" alt="Camiseta para personalização">
+        <div class="custom-caption">VOCÊ IMAGINA. A GENTE ESTAMPA.</div>
+      </div>
+      <div class="custom-form-wrap">
+        <p class="eyebrow">02 / PERSONALIZAÇÃO</p>
+        <h2>TRAGA SUA<br><em>PRÓPRIA IDEIA.</em></h2>
+        <p class="form-intro">Envie sua arte, logo, referência ou conte o que imaginou. Vamos conversar e preparar uma proposta para sua camiseta.</p>
+        <form id="customForm">
+          <div class="form-row">
+            <label>SEU NOME<input type="text" id="customerName" placeholder="Como podemos te chamar?" required></label>
+            <label>WHATSAPP<input type="tel" id="customerPhone" placeholder="(00) 00000-0000" required></label>
+          </div>
+          <div class="form-row">
+            <label>MODELO DA CAMISETA<select id="shirtModel"><option>Oversized</option><option>Tradicional</option><option>Dry fit</option><option>Babylook</option><option>Infantil</option></select></label>
+            <label>TAMANHO<select id="shirtSize"><option>P</option><option>M</option><option>G</option><option>GG</option><option>G1</option><option>G2</option><option>Preciso de orientação</option></select></label>
+          </div>
+          <label>CONTE UM POUCO SOBRE SUA IDEIA<textarea id="artDescription" rows="3" placeholder="Onde vai a estampa? Tem alguma referência? Quantas camisetas precisa?"></textarea></label>
+          <label class="upload-area" for="artFile"><span class="upload-icon">↑</span><span><b>ENVIE SUA ARTE OU REFERÊNCIA</b><small id="fileName">PNG, JPG, SVG ou PDF · até 10 MB</small></span><span class="upload-browse">ESCOLHER ARQUIVO</span><input type="file" id="artFile" accept=".png,.jpg,.jpeg,.svg,.pdf,.webp"></label>
+          <p class="privacy-note">O arquivo fica selecionado nesta página. Ao continuar, você poderá anexá-lo manualmente na conversa do WhatsApp.</p>
+          <button class="btn btn-dark submit-btn" type="submit">SOLICITAR ORÇAMENTO <span>↗</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="how section-wrap" id="sobre">
+      <div class="section-heading"><div><p class="eyebrow">03 / SEM COMPLICAÇÃO</p><h2>DO SEU JEITO.<br><em>DO SEU MUNDO.</em></h2></div><p class="section-description">Você escolhe. A gente alinha os detalhes e produz sua peça sob demanda.</p></div>
+      <div class="steps">
+        <article><span class="step-no">01</span><div class="step-icon">⌕</div><h3>ESCOLHA OU CRIE</h3><p>Encontre uma estampa no catálogo ou envie sua própria ideia.</p></article>
+        <article><span class="step-no">02</span><div class="step-icon">✳</div><h3>ALINHE OS DETALHES</h3><p>Confirmamos modelo, tamanho, cores, arte, valor e prazo pelo WhatsApp.</p></article>
+        <article><span class="step-no">03</span><div class="step-icon">↗</div><h3>A GENTE PRODUZ</h3><p>Depois da aprovação e confirmação do pedido, sua camiseta vai para produção.</p></article>
+      </div>
+    </section>
+    <section class="bottom-banner"><p>FEITA PRA VOCÊ. NÃO PRA TODO MUNDO.</p><a href="#personalize">VAMOS CRIAR? ↗</a></section>
+  </main>
+
+  <footer class="footer"><a class="logo" href="#">IN<span>PRESS</span><i>®</i></a><p>Vista sua ideia. © <span id="year"></span></p><div><a href="#colecao">Loja</a><a href="#personalize">Personalize</a><a href="#sobre">Como funciona</a><a href="admin.html">Administração</a></div></footer>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+      <div class="modal-image"><img id="modalImage" src="" alt=""></div>
+      <div class="modal-details"><p class="eyebrow" id="modalCategory"></p><h2 id="modalTitle"></h2><p id="modalDescription"></p>
+        <label>MODELO<select id="modalModel"><option>Oversized</option><option>Tradicional</option><option>Dry fit</option><option>Babylook</option><option>Infantil</option></select></label>
+        <div class="option-row"><label>COR<select id="modalColor"><option value="0">Preta</option><option value="1">Branca</option><option value="2">Cinza</option><option value="3">Marrom</option><option value="4">Azul-marinho</option><option value="5">Verde</option></select></label><label>TAMANHO<select id="modalSize"><option>P</option><option>M</option><option>G</option><option>GG</option><option>G1</option><option>G2</option></select></label></div>
+        <button class="btn btn-dark" id="orderProduct">PEDIR PELO WHATSAPP ↗</button>
+        <small class="modal-disclaimer">Preço e disponibilidade serão confirmados no atendimento.</small>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

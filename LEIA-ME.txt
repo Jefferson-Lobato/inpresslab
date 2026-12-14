@@ -1,0 +1,37 @@
+LOJA DE CAMISETAS PERSONALIZADAS — INSTRUÇÕES
+
+ARQUIVOS PRINCIPAIS
+- index.html: estrutura e conteúdo do site
+- style.css: identidade visual e responsividade
+- script.js: catálogo, filtros, fotos dos produtos, modal, formulário e WhatsApp
+- image/produtos/: fotografias reais organizadas por categoria
+
+COMO TROCAR OU ADICIONAR FOTOS DOS PRODUTOS
+1. Coloque a fotografia na pasta image/produtos da categoria correspondente.
+2. Abra script.js e localize o produto dentro do array `products`.
+3. Altere a propriedade `image` para o caminho da foto.
+
+Exemplo:
+image: "image/produtos/religiosas/fe-e-proposito.jpg"
+
+Para cadastrar fotos diferentes conforme a cor, use `imagesByColor`. Consulte
+image/produtos/LEIA-ME-IMAGENS.txt para ver o exemplo completo.
+
+Se a foto indicada ainda não existir, o site usa o mockup provisório automaticamente.
+A mesma foto real aparece no catálogo e na janela de detalhes do produto.
+
+CATÁLOGO
+- Edite a lista `products` no começo de script.js para alterar nomes, categorias, preços,
+  descrições, cores, tamanhos e caminhos das imagens.
+- Os filtros de categoria já estão ligados às categorias dos produtos.
+
+ANTES DE PUBLICAR
+1. Abra script.js e altere WHATSAPP_NUMBER para seu número comercial no formato 55 + DDD + número,
+   somente números, sem +, espaços ou traços.
+2. Troque INPRESS no HTML pela marca definitiva, se necessário.
+3. Envie a pasta image junto com os arquivos do site para a hospedagem.
+4. O formulário não envia arquivos automaticamente ao WhatsApp. O cliente deverá anexá-los
+   manualmente na conversa.
+5. Não há pagamento online integrado nesta versão; valores e prazos são confirmados pelo WhatsApp.
+
+Este é um site front-end em HTML, CSS e JavaScript puro.

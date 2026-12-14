@@ -1,0 +1,59 @@
+INPRESS — CONFIGURAÇÃO DO PAINEL ADMINISTRATIVO COM SUPABASE
+
+O QUE FOI ADICIONADO
+- admin.html / admin.css / admin.js: painel privado para cadastrar, editar e excluir produtos.
+- supabase-config.js: endereço do projeto e chave pública do Supabase.
+- supabase-setup.sql: tabelas, políticas de segurança (RLS), bucket de imagens e catálogo inicial.
+- A vitrine (index.html + script.js) carrega os produtos ativos do Supabase quando a conexão estiver configurada.
+- Se o Supabase ainda não estiver configurado, a vitrine continua funcionando com o catálogo local original.
+
+ETAPA 1 — PREPARAR O PROJETO NO SUPABASE
+1. Entre em https://supabase.com/dashboard e abra o projeto que deseja usar.
+2. Abra SQL Editor > New query.
+3. Abra o arquivo supabase-setup.sql, copie todo o conteúdo, cole no SQL Editor e clique em Run.
+   Isso cria as tabelas products e admin_users, ativa RLS, cria as políticas e o bucket product-images.
+4. Se o projeto já tiver tabelas com esses mesmos nomes, revise antes de executar para não misturar dados existentes.
+
+ETAPA 2 — CRIAR SEU LOGIN
+1. No Supabase, vá em Authentication > Users > Add user > Create new user.
+2. Informe seu e-mail e crie uma senha forte. Confirme o usuário se o painel oferecer essa opção.
+3. Na lista de usuários, copie o UUID/ID do usuário criado.
+4. Abra SQL Editor e execute, substituindo o texto pelo UUID real:
+   insert into public.admin_users (user_id) values ('SEU-UUID-AQUI');
+   Esse passo autoriza somente esse usuário a administrar o catálogo.
+
+ETAPA 3 — CONECTAR O SITE
+1. No Supabase, abra Project Settings > API (ou Connect / API Keys, conforme a interface).
+2. Copie a Project URL.
+3. Copie a chave pública publishable (sb_publishable_...) ou a chave anon/legacy public.
+4. Abra supabase-config.js e substitua os dois valores de exemplo:
+   supabaseUrl: "https://SEU-PROJETO.supabase.co",
+   supabaseAnonKey: "SUA_CHAVE_PUBLICA_ANON_OU_PUBLISHABLE"
+5. Salve o arquivo. A URL e a chave pública podem estar no front-end porque as permissões são limitadas pelas políticas RLS.
+
+NUNCA COLOQUE NO SITE OU NO GITHUB:
+- service_role key;
+- secret key (sb_secret_...);
+- senha do banco de dados;
+- senha do seu usuário.
+
+ETAPA 4 — TESTAR
+1. Abra admin.html pelo endereço local do site (use um servidor local, não abra o arquivo diretamente pelo file://).
+2. Entre com o e-mail e senha criados no Supabase.
+3. Cadastre um produto de teste com uma foto JPG, PNG ou WebP de até 6 MB.
+4. Abra a vitrine e confirme que o produto aparece. Produtos inativos não aparecem para visitantes.
+5. Teste editar e excluir antes de divulgar a loja.
+
+COMO USAR NO GITHUB PAGES
+- Envie todos os arquivos e pastas desta versão para o repositório GitHub.
+- Mantenha index.html na raiz publicada do repositório.
+- O painel ficará no endereço https://SEU-USUARIO.github.io/SEU-REPOSITORIO/admin.html
+- A URL do seu site publicado também deve ser adicionada em Authentication > URL Configuration > Site URL / Redirect URLs, se necessário.
+- O painel é protegido por login e RLS. O atributo noindex não é proteção de acesso; a proteção real é feita pelo Supabase.
+
+OBSERVAÇÕES
+- As imagens enviadas pelo painel ficam no Storage do Supabase, não na pasta local image/produtos.
+- A pasta image/produtos continua útil para fotos locais e para a configuração de fallback.
+- O painel atualmente administra nome, categoria, preço, descrição, selo, cores, tamanhos, foto principal e status ativo.
+- Para alterar o número de WhatsApp, edite WHATSAPP_NUMBER no arquivo script.js.
+- O banco é preenchido inicialmente com os oito produtos que já existiam no catálogo.

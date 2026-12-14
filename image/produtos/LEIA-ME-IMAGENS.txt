@@ -1,0 +1,33 @@
+FOTOS REAIS DOS PRODUTOS
+
+As fotos ficam organizadas por categoria:
+- religiosas/
+- streetwear/
+- geek/
+- carros/
+- minimalistas/
+- personalize/
+
+COMO CADASTRAR UMA FOTO
+1. Copie a foto para a pasta da categoria correspondente.
+2. Prefira JPG, JPEG, PNG ou WEBP. Use nomes simples, sem espaços ou acentos.
+3. Abra script.js e localize o produto no array `products`.
+4. Preencha a propriedade `image` com o caminho relativo a partir da pasta principal.
+
+Exemplo do produto FÉ E PROPÓSITO:
+image: "image/produtos/religiosas/fe-e-proposito.jpg"
+
+FOTO DIFERENTE PARA CADA COR (opcional)
+Preencha `imagesByColor` usando exatamente os nomes das cores do site:
+imagesByColor: {
+  "Preta": "image/produtos/religiosas/fe-e-proposito-preta.jpg",
+  "Branca": "image/produtos/religiosas/fe-e-proposito-branca.jpg"
+}
+
+A propriedade `imagesByColor` tem prioridade sobre `image`. Se uma foto não for encontrada,
+o site mostra automaticamente o mockup provisório, sem deixar a imagem quebrada.
+
+IMPORTANTE
+- Os caminhos diferenciam letras maiúsculas e minúsculas em muitos servidores.
+- Não mova a pasta image para dentro de outra pasta.
+- As fotos precisam ser enviadas junto com o site quando publicar/atualizar a loja.
