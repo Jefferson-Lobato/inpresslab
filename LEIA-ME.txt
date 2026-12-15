@@ -1,37 +1,27 @@
-LOJA DE CAMISETAS PERSONALIZADAS — INSTRUÇÕES
+INPRESS — CORREÇÃO DO PAINEL DE PRODUTOS
 
-ARQUIVOS PRINCIPAIS
-- index.html: estrutura e conteúdo do site
-- style.css: identidade visual e responsividade
-- script.js: catálogo, filtros, fotos dos produtos, modal, formulário e WhatsApp
-- image/produtos/: fotografias reais organizadas por categoria
+ESTA VERSÃO CORRIGE A VISUALIZAÇÃO DOS SELETORES DE MODELOS, CORES E TAMANHOS E DEIXA O ENVIO DE FOTOS MAIS EXPLÍCITO.
 
-COMO TROCAR OU ADICIONAR FOTOS DOS PRODUTOS
-1. Coloque a fotografia na pasta image/produtos da categoria correspondente.
-2. Abra script.js e localize o produto dentro do array `products`.
-3. Altere a propriedade `image` para o caminho da foto.
+IMPORTANTE:
+- Não substitua seu arquivo supabase-config.js.
+- Não execute novamente o SQL inicial do projeto.
+- A migração de variações só precisa ser executada se ainda não foi executada anteriormente.
 
-Exemplo:
-image: "image/produtos/religiosas/fe-e-proposito.jpg"
+COMO APLICAR:
+1. Faça uma cópia de segurança dos arquivos atuais.
+2. Extraia este ZIP.
+3. Copie os arquivos extraídos diretamente para a mesma pasta onde está o admin.html do seu site, substituindo os arquivos de mesmo nome.
+4. Mantenha o supabase-config.js que já está funcionando.
+5. Abra admin.html e faça uma atualização forçada do navegador (Ctrl+F5).
 
-Para cadastrar fotos diferentes conforme a cor, use `imagesByColor`. Consulte
-image/produtos/LEIA-ME-IMAGENS.txt para ver o exemplo completo.
+COMO CADASTRAR OPÇÕES E FOTOS:
+1. Em MODELOS DISPONÍVEIS, marque os modelos que o produto oferece.
+2. Em CORES E FOTOGRAFIAS, marque uma ou mais cores.
+3. Depois de marcar uma cor, aparece um bloco FOTOGRAFIAS — [COR]. Clique no seletor de arquivos e escolha uma ou mais fotos.
+4. Repita para cada cor marcada.
+5. Em TAMANHOS DISPONÍVEIS, marque somente os tamanhos oferecidos.
+6. Clique em SALVAR PRODUTO.
 
-Se a foto indicada ainda não existir, o site usa o mockup provisório automaticamente.
-A mesma foto real aparece no catálogo e na janela de detalhes do produto.
+O envio de fotos é feito ao bucket product-images do Supabase Storage. O usuário autenticado precisa estar em admin_users e as políticas de INSERT do bucket devem permitir o upload administrativo.
 
-CATÁLOGO
-- Edite a lista `products` no começo de script.js para alterar nomes, categorias, preços,
-  descrições, cores, tamanhos e caminhos das imagens.
-- Os filtros de categoria já estão ligados às categorias dos produtos.
-
-ANTES DE PUBLICAR
-1. Abra script.js e altere WHATSAPP_NUMBER para seu número comercial no formato 55 + DDD + número,
-   somente números, sem +, espaços ou traços.
-2. Troque INPRESS no HTML pela marca definitiva, se necessário.
-3. Envie a pasta image junto com os arquivos do site para a hospedagem.
-4. O formulário não envia arquivos automaticamente ao WhatsApp. O cliente deverá anexá-los
-   manualmente na conversa.
-5. Não há pagamento online integrado nesta versão; valores e prazos são confirmados pelo WhatsApp.
-
-Este é um site front-end em HTML, CSS e JavaScript puro.
+Se o bloco de fotos não aparecer após marcar uma cor, confirme se os arquivos admin.html, admin.js e admin.css foram copiados para a pasta publicada e se o navegador foi atualizado com Ctrl+F5.

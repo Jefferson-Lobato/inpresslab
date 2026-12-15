@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex,nofollow"><title>Administração — INPRESS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin.css?v=3">
 </head>
 <body>
   <header class="admin-header"><a class="brand" href="index.html">IN<span>PRESS</span> <small>/ ADMIN</small></a><a href="index.html" class="back-link">VOLTAR À LOJA ↗</a></header>
@@ -28,9 +28,9 @@
             <div class="two-cols"><label>CATEGORIA<input id="productCategory" list="categorySuggestions" required placeholder="Ex.: Religiosas"><datalist id="categorySuggestions"><option>Religiosas</option><option>Streetwear</option><option>Geek</option><option>Carros</option><option>Minimalistas</option><option>Personalize</option></datalist></label><label>PREÇO<input id="productPrice" maxlength="50" required placeholder="Ex.: R$ 119,00"></label></div>
             <label>DESCRIÇÃO<textarea id="productDescription" rows="3" placeholder="Descreva a camiseta e seus detalhes."></textarea></label>
             <label>SELO / ETIQUETA<input id="productBadge" maxlength="30" placeholder="Ex.: LANÇAMENTO"></label>
-            <fieldset><legend>MODELOS DISPONÍVEIS</legend><div class="checks" id="modelChoices"></div></fieldset>
-            <fieldset><legend>CORES DISPONÍVEIS E FOTOGRAFIAS</legend><p class="field-help">Marque as cores deste produto. Para cada cor, envie uma ou mais fotos. A primeira será usada na vitrine.</p><div class="checks" id="colorChoices"></div><div id="colorImageFields" class="color-image-fields"></div></fieldset>
-            <fieldset><legend>TAMANHOS DISPONÍVEIS</legend><div class="checks" id="sizeChoices"></div></fieldset>
+            <fieldset><legend>MODELOS DISPONÍVEIS</legend><p class="field-help">Marque todos os modelos que este produto oferece.</p><div class="checks option-chips" id="modelChoices"></div></fieldset>
+            <fieldset><legend>CORES E FOTOGRAFIAS</legend><p class="field-help">1) Marque as cores disponíveis. 2) Abaixo aparecerá um campo de envio para cada cor marcada. Selecione uma ou mais fotos por cor.</p><div class="checks option-chips" id="colorChoices"></div><div id="colorImageFields" class="color-image-fields"><p class="field-help upload-empty">Marque uma cor acima para liberar o envio das fotografias.</p></div></fieldset>
+            <fieldset><legend>TAMANHOS DISPONÍVEIS</legend><p class="field-help">Marque somente os tamanhos disponíveis para este produto.</p><div class="checks option-chips" id="sizeChoices"></div></fieldset>
             <label class="switch-row"><input id="productActive" type="checkbox" checked><span>Produto ativo — aparece na loja</span></label>
             <button id="saveButton" class="primary" type="submit">SALVAR PRODUTO ↗</button>
             <p id="formMessage" class="message" role="status"></p>
@@ -40,5 +40,5 @@
       </div>
     </section>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js?v=3"></script>
 </body></html>

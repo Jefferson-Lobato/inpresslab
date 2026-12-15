@@ -26,14 +26,19 @@ function selectedColors(){return checkedValues("colorChoices")}
 function renderColorImageFields(){
   const selected=selectedColors();
   const host=$("colorImageFields");
-  const previous={...draftImagesByColor};
   Object.keys(draftImagesByColor).forEach(c=>{if(!selected.includes(c))delete draftImagesByColor[c]});
   host.innerHTML=selected.map(color=>{
     const urls=asImageArray(draftImagesByColor[color]);
-    return `<div class="color-image-card" data-color-images="${escapeHTML(color)}"><div class="color-image-heading"><strong>${escapeHTML(color)}</strong><span>${urls.length} foto(s) cadastrada(s)</span></div><div class="image-thumb-list">${urls.map((url,i)=>`<div class="image-thumb"><img src="${escapeHTML(url)}" alt="Foto ${escapeHTML(color)}"><button type="button" data-remove-image="${i}" aria-label="Remover foto">×</button></div>`).join("")}</div><label class="upload-label">ADICIONAR FOTOS — ${escapeHTML(color)}<input type="file" data-color-upload="${escapeHTML(color)}" accept="image/jpeg,image/png,image/webp" multiple><small>Você pode selecionar várias fotos. JPG, PNG ou WebP, até 6 MB cada.</small></label></div>`;
+    return `<div class="color-image-card" data-color-images="${escapeHTML(color)}"><div class="color-image-heading"><strong>FOTOGRAFIAS — ${escapeHTML(color)}</strong><span>${urls.length} foto(s) já salva(s)</span></div><div class="image-thumb-list">${urls.map((url,i)=>`<div class="image-thumb"><img src="${escapeHTML(url)}" alt="Foto ${escapeHTML(color)}"><button type="button" data-remove-image="${i}" aria-label="Remover foto">×</button></div>`).join("")}</div><label class="upload-label">CLIQUE PARA ESCOLHER FOTOS DESTA COR<input type="file" data-color-upload="${escapeHTML(color)}" accept="image/jpeg,image/png,image/webp" multiple><small>Selecione uma ou mais imagens JPG, PNG ou WebP (máximo de 6 MB por arquivo).</small><span class="upload-status" data-upload-status>Nenhum arquivo novo selecionado.</span></label></div>`;
   }).join("") || '<p class="field-help">Marque uma ou mais cores para configurar as fotografias.</p>';
 }
 $("colorChoices").addEventListener("change",renderColorImageFields);
+$("colorImageFields").addEventListener("change",e=>{
+  const input=e.target.closest("input[type=file][data-color-upload]");
+  if(!input)return;
+  const status=input.closest(".upload-label")?.querySelector("[data-upload-status]");
+  if(status){const files=[...(input.files||[])];status.textContent=files.length?`${files.length} arquivo(s) selecionado(s): ${files.map(f=>f.name).join(", ")}`:"Nenhum arquivo novo selecionado.";}
+});
 $("colorImageFields").addEventListener("click",e=>{
   const btn=e.target.closest("[data-remove-image]");if(!btn)return;
   const card=btn.closest("[data-color-images]");const color=card.dataset.colorImages;const index=Number(btn.dataset.removeImage);
