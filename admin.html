@@ -28,10 +28,9 @@
             <div class="two-cols"><label>CATEGORIA<input id="productCategory" list="categorySuggestions" required placeholder="Ex.: Religiosas"><datalist id="categorySuggestions"><option>Religiosas</option><option>Streetwear</option><option>Geek</option><option>Carros</option><option>Minimalistas</option><option>Personalize</option></datalist></label><label>PREÇO<input id="productPrice" maxlength="50" required placeholder="Ex.: R$ 119,00"></label></div>
             <label>DESCRIÇÃO<textarea id="productDescription" rows="3" placeholder="Descreva a camiseta e seus detalhes."></textarea></label>
             <label>SELO / ETIQUETA<input id="productBadge" maxlength="30" placeholder="Ex.: LANÇAMENTO"></label>
-            <fieldset><legend>CORES DISPONÍVEIS</legend><div class="checks" id="colorChoices"></div></fieldset>
-            <label>TAMANHOS (separados por vírgula)<input id="productSizes" value="P, M, G, GG, G1, G2" placeholder="P, M, G, GG"></label>
-            <label class="upload-label">FOTOGRAFIA DO PRODUTO<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG ou WebP. A imagem será enviada ao armazenamento do Supabase.</small></label>
-            <div id="currentImageWrap" class="current-image" hidden><img id="currentImage" alt="Foto atual do produto"><span>Foto atualmente cadastrada</span></div>
+            <fieldset><legend>MODELOS DISPONÍVEIS</legend><div class="checks" id="modelChoices"></div></fieldset>
+            <fieldset><legend>CORES DISPONÍVEIS E FOTOGRAFIAS</legend><p class="field-help">Marque as cores deste produto. Para cada cor, envie uma ou mais fotos. A primeira será usada na vitrine.</p><div class="checks" id="colorChoices"></div><div id="colorImageFields" class="color-image-fields"></div></fieldset>
+            <fieldset><legend>TAMANHOS DISPONÍVEIS</legend><div class="checks" id="sizeChoices"></div></fieldset>
             <label class="switch-row"><input id="productActive" type="checkbox" checked><span>Produto ativo — aparece na loja</span></label>
             <button id="saveButton" class="primary" type="submit">SALVAR PRODUTO ↗</button>
             <p id="formMessage" class="message" role="status"></p>

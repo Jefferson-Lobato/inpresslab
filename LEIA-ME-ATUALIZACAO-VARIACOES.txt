@@ -1,0 +1,42 @@
+INPRESS — ATUALIZAÇÃO DE VARIAÇÕES E GALERIA DE PRODUTOS
+
+ESTA ATUALIZAÇÃO ADICIONA
+- Várias fotografias para cada cor do produto no painel administrativo.
+- A primeira foto cadastrada para a cor aparece na vitrine ao selecionar essa cor.
+- Galeria/carrossel no modal "Ver detalhes", com setas e indicadores.
+- A galeria acompanha a cor selecionada.
+- Modelos, cores e tamanhos configuráveis individualmente por produto.
+- O botão da vitrine passa a exibir COMPRAR.
+- A seleção feita pelo cliente é enviada na mensagem do WhatsApp.
+
+ANTES DE COPIAR OS ARQUIVOS
+1. Faça backup da pasta atual do site.
+2. NÃO substitua seu arquivo supabase-config.js. Ele contém a URL e a chave pública do seu projeto já configurado.
+3. Copie os demais arquivos deste pacote para a pasta principal do site, substituindo os arquivos de mesmo nome.
+
+MIGRAÇÃO DO BANCO (OBRIGATÓRIA)
+1. Abra Supabase > SQL Editor > New query.
+2. Abra supabase-migration-product-variants.sql deste pacote.
+3. Copie e execute o script uma única vez.
+4. Ele adiciona a coluna models e converte imagens_by_color para listas de URLs por cor, preservando os dados existentes.
+5. Não execute novamente o supabase-setup.sql inicial.
+
+COMO CADASTRAR
+1. Abra admin.html e entre no painel.
+2. Preencha nome, categoria, preço e descrição.
+3. Marque somente os modelos, cores e tamanhos que esse produto oferece.
+4. Para cada cor marcada, use o campo "Adicionar fotos" e selecione uma ou mais fotos.
+5. A primeira foto daquela cor será a foto principal exibida no cartão da vitrine. As demais aparecem no carrossel de detalhes.
+6. Salve o produto.
+
+COMPORTAMENTO DA VITRINE
+- Ao selecionar uma cor no cartão, a foto principal troca para a primeira foto cadastrada daquela cor.
+- Ao abrir Ver detalhes, o carrossel mostra as fotos da cor selecionada.
+- Ao trocar a cor dentro dos detalhes, o carrossel troca para as fotos daquela cor.
+- Modelo, cor e tamanho exibidos no modal são exatamente os cadastrados para aquele produto.
+- Comprar envia produto, modelo, cor e tamanho para o WhatsApp.
+
+OBSERVAÇÕES
+- Fotos são enviadas ao bucket product-images no Supabase Storage.
+- O pacote não altera supabase-config.js, políticas RLS ou o usuário administrador.
+- Faça o teste em um produto de teste antes de atualizar todo o catálogo.
